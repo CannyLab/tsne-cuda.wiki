@@ -7,8 +7,8 @@ There are two ways to install tsne-cuda. By using the pip modules/binaries on a 
 ### Requirements
 
 If you are installing from a binary, you need to be sure that you have the following requirements:
-- CUDA v9.0: The binaries are built to support CUDA v9.0 (Obtainable [here]())
-- Compatible GPU: Our code uses optimized features in the binaries which rely on the GPU having compute architecture 5.0 or greater. To find your GPU compatibility, use the list [here]().
+- CUDA v9.0: The binaries are built to support CUDA v9.0 (Obtainable [here](https://developer.nvidia.com/cuda-zone))
+- Compatible GPU: Our code uses optimized features in the binaries which rely on the GPU having compute architecture 5.0 or greater. To find your GPU compatibility, use the list [here](https://developer.nvidia.com/cuda-gpus).
 - OpenBLAS: The binary code requires the OpenBLAS framework. On ubuntu/debian based systems, this can be obtained using `sudo apt install libopenblas-dev`. 
 - Python (For python packages): Our pip installation supports Python 2.7,3.5 and 3.6. 
 
