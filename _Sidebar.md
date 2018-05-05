@@ -4,7 +4,7 @@
 
 [Installation](https://github.com/rmrao/tsne-cuda/wiki/Installation)
 
-[Basic Usage - Python]()
+[Basic Usage - Python](https://github.com/rmrao/tsne-cuda/wiki/Basic-Usage:-Python)
 
 [Basic Usage - C++]()
 
