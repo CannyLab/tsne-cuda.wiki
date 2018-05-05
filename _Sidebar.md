@@ -21,3 +21,9 @@
 [Troubleshooting]()
 
 [Doxygen Docs]()
+
+# Releases
+
+[Releases]()
+
+[Change Log]()
