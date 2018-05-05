@@ -15,6 +15,8 @@ tsne-cuda is based on a number of research papers, and current libraries. We use
 
 [FAISS](https://github.com/facebookresearch/faiss)
 
+[LONESTAR-GPU](http://iss.ices.utexas.edu/?p=projects/galois/lonestargpu)
+
 [GTest](https://github.com/google/googletest)
 
 [CXXopts](https://github.com/jarro2783/cxxopts)
