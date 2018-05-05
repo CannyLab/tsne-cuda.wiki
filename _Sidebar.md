@@ -26,6 +26,8 @@
 
 [Troubleshooting](https://github.com/rmrao/tsne-cuda/wiki/Troubleshooting)
 
+[Reporting Bugs](https://github.com/rmrao/tsne-cuda/wiki/Reporting-Bugs)
+
 [Doxygen Docs]()
 
 [Contributors](https://github.com/rmrao/tsne-cuda/wiki/Contributors)
