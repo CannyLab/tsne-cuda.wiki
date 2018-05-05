@@ -20,13 +20,16 @@
 
 [Releases](https://github.com/rmrao/tsne-cuda/wiki/Releases)
 
-# Additional Information
+# Troublshooting
 
 [FAQ](https://github.com/rmrao/tsne-cuda/wiki/FAQ)
 
 [Troubleshooting](https://github.com/rmrao/tsne-cuda/wiki/Troubleshooting)
 
 [Reporting Bugs](https://github.com/rmrao/tsne-cuda/wiki/Reporting-Bugs)
+
+
+# Additional Information
 
 [Doxygen Docs]()
 
