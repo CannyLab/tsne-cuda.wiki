@@ -31,3 +31,5 @@
 [Doxygen Docs]()
 
 [Contributors](https://github.com/rmrao/tsne-cuda/wiki/Contributors)
+
+[Citation](https://github.com/rmrao/tsne-cuda/wiki/Citation)
