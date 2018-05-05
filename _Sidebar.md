@@ -6,28 +6,26 @@
 
 [Basic Usage - Python](https://github.com/rmrao/tsne-cuda/wiki/Basic-Usage:-Python)
 
-[Basic Usage - C++]()
+[Basic Usage - C++](https://github.com/rmrao/tsne-cuda/wiki/Basic-Usage:-Cxx)
 
 # Optimization Discussion 
 
-[Performance and Benchmarks]()
+[Performance and Benchmarks](https://github.com/rmrao/tsne-cuda/wiki/Performance)
 
-[Parameters]()
+[Parameters](https://github.com/rmrao/tsne-cuda/wiki/Parameters)
 
-[Tuning for Performance]()
+[Tuning for Performance](https://github.com/rmrao/tsne-cuda/wiki/Tuning)
 
 # Releases
 
-[Releases]()
-
-[Change Log]()
+[Releases](https://github.com/rmrao/tsne-cuda/wiki/Releases)
 
 # Additional Information
 
-[FAQ]()
+[FAQ](https://github.com/rmrao/tsne-cuda/wiki/FAQ)
 
-[Troubleshooting]()
+[Troubleshooting](https://github.com/rmrao/tsne-cuda/wiki/Troubleshooting)
 
 [Doxygen Docs]()
 
-[Contributors]()
+[Contributors](https://github.com/rmrao/tsne-cuda/wiki/Contributors)
