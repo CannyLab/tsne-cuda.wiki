@@ -14,6 +14,12 @@
 
 [Tuning for Performance]()
 
+# Releases
+
+[Releases]()
+
+[Change Log]()
+
 # Additional Information
 
 [FAQ]()
@@ -22,8 +28,4 @@
 
 [Doxygen Docs]()
 
-# Releases
-
-[Releases]()
-
-[Change Log]()
+[Contributors]()
