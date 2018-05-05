@@ -1,8 +1,8 @@
 [Home]()
 
-# Tutorial
+# Getting Started
 
-[Getting Started]()
+[Installation](https://github.com/rmrao/tsne-cuda/wiki/Installation)
 
 [Basic Usage - Python]()
 
