@@ -1,4 +1,4 @@
-[Home]()
+[Home](https://github.com/rmrao/tsne-cuda/wiki)
 
 # Getting Started
 
