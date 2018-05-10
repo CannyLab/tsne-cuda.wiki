@@ -4,6 +4,8 @@ There are two ways to install tsne-cuda. By using the pip modules/binaries on a 
 
 ## Binaries 
 
+*** Note: Currently there are no binaries built. You must install from source. ***
+
 ### Requirements
 
 If you are installing from a binary, you need to be sure that you have the following requirements:
