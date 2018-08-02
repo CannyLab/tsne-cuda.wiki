@@ -17,7 +17,7 @@ If you are installing from a binary, you need to be sure that you have the follo
 If you are using a supported configuration, you can install tsne-cuda using the binaries provided on the [releases]() page, or if you have the above listed configuration, you can use the Python module using pip by running:
 
 ```
-pip install tsne-cuda
+pip install tsnecuda
 ```
 
 ### Binary Supported Configuations
