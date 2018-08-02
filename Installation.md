@@ -20,6 +20,9 @@ If you are using a supported configuration, you can install tsne-cuda using the 
 pip install tsnecuda
 ```
 
+We use a minor hack of the `pip` package manager to support multiple versions of the code. Running `pip install tsnecuda==0.1.0` will install the MKL version of the code, while the default version is 0.1.1, which supports openblas.
+
+
 ### Binary Supported Configuations
 - None Yet.
 
