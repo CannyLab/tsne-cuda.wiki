@@ -18,6 +18,13 @@ GPUassert: an illegal memory access was encountered <PATH>/tsne-cuda/src/util/cu
 This shouldn't happen as of the latest version of the code. This can often happen when the attractive forces get extremely large, and cannot properly be computed. To fix this, make sure that your points are suitably normalized, and that your hyper-parameters are well formatted.  **If this does not fix the problem, please submit a bug report** as we are actively trying to track this error, and resolve its cause. 
 
 ***
+```
+OSError: libfaiss.so: cannot open shared object file: No such file or directory
+```
+
+FAISS doesn't come pre-installed with the pip binaries as of right now. Please install FAISS [here](https://github.com/facebookresearch/faiss) and then make sure the libraries are on your path (which you can often do by passing the location of the libfaiss.so file to LD_LIBRARY_PATH environment variable)
+
+***
 
 **The Code Hangs**
 
