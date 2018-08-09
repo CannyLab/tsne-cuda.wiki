@@ -58,8 +58,8 @@ git clone https://github.com/rmrao/tsne-cuda.git && cd tsne-cuda
 
 Next, initialize the submodules from the root directory using:
 ```
-git submodules init
-git submodules update
+git submodule init
+git submodule update
 ```
 
 Next, change in the build directory:
