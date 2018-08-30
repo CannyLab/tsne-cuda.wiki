@@ -26,14 +26,6 @@ We use a minor hack of the `pip` package manager to support multiple versions of
 ### Binary Supported Configuations
 - None Yet.
 
-### Validating your installation
-To validate the installation, run the following commands:
-```python
-import tsnecuda
-tsnecuda.test()
-```
-If all of the tests pass, the installation is valid.
-
 ## Building from Source
 
 ### Requirements
