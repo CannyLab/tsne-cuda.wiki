@@ -1,31 +1,23 @@
 # Installation
 
-There are two ways to install tsne-cuda. By using the pip modules/binaries on a supported system configuration, or by installing from source. We recommend using the pip installation, however some systems may not support the built binaries, or require additional optimizations - both of which can be solved by building directly from the sources.
+There are two ways to install tsne-cuda. By using the conda modules/binaries on a supported system configuration, or by installing from source. We recommend using the conda installation, however some systems may not support the built binaries, or require additional optimizations - both of which can be solved by building directly from the sources.
 
-## Binaries 
+## Conda (Recommended) 
 
 ### Requirements
 
-If you are installing from a binary, you need to be sure that you have the following requirements:
+If you are installing from conda, you need to be sure that you have the following requirements:
 - CUDA v9.0: The binaries are built to support CUDA v9.0 (Obtainable [here](https://developer.nvidia.com/cuda-zone))
 - Compatible GPU: Our code uses optimized features in the binaries which rely on the GPU having compute architecture 5.0 or greater. To find your GPU compatibility, use the list [here](https://developer.nvidia.com/cuda-gpus).
-- OpenBLAS: The binary code requires the OpenBLAS framework. On ubuntu/debian based systems, this can be obtained using `sudo apt install libopenblas-dev`. 
-- FAISS: The FAISS library for GPU can be obtained [here](https://github.com/facebookresearch/faiss/blob/master/INSTALL.md). We currently cannot provide binaries - but we are working on Conda support for this library. 
-- Python (For python packages): Our pip installation supports Python 3.5 and 3.6. 
+- All other requirements should be automatically taken care of by conda.
 
 ### Installing 
 
-If you are using a supported configuration, you can install tsne-cuda using the binaries provided on the [releases]() page, or if you have the above listed configuration, you can use the Python module using pip by running:
+If you are using a supported configuration, you can install via anaconda with
 
 ```
-pip install tsnecuda
+conda install tsnecuda -c cannylab
 ```
-
-We use a minor hack of the `pip` package manager to support multiple versions of the code. Running `pip install tsnecuda==0.1.0` will install the MKL version of the code, while the default version is 0.1.1, which supports openblas.
-
-
-### Binary Supported Configuations
-- None Yet.
 
 ## Building from Source
 
@@ -94,5 +86,14 @@ python setup.py install
 ```
 ### Validating the Install
 
-When compiling from sources, the most effective way to validate your installation is by building the tests (including `-DBUILD_TEST=TRUE` in your CMAKE_ARGS), and then running `ctest` and verifying that all of the tests pass. 
+Unfortunately, the current set of tests do not compile. The best way to determine that everything is working is to run
+
+```python
+from tsnecuda import TSNE
+import numpy as np
+X = np.random.random((5000, 50))
+TSNE(verbose=1).fit_transform(X)
+```
+
+If you see gradient steps up to 990 printed out, then everything should be working. If it hangs after the first step, then there's a problem.
 
