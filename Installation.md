@@ -1,23 +1,28 @@
 # Installation
 
-There are two ways to install tsne-cuda. By using the conda modules/binaries on a supported system configuration, or by installing from source. We recommend using the conda installation, however some systems may not support the built binaries, or require additional optimizations - both of which can be solved by building directly from the sources.
+You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. We recommend using the conda installation, however some systems may not support the built binaries, or require additional optimizations - both of which can be solved by building directly from the sources.
 
 ## Conda (Recommended) 
 
 ### Requirements
 
 If you are installing from conda, you need to be sure that you have the following requirements:
-- CUDA v9.0: The binaries are built to support CUDA v9.0 (Obtainable [here](https://developer.nvidia.com/cuda-zone))
+- CUDA 8.0, 9.0, or 9.1: The binaries are built to support these three versions (Obtainable [here](https://developer.nvidia.com/cuda-zone))
 - Compatible GPU: Our code uses optimized features in the binaries which rely on the GPU having compute architecture 5.0 or greater. To find your GPU compatibility, use the list [here](https://developer.nvidia.com/cuda-gpus).
 - All other requirements should be automatically taken care of by conda.
 
 ### Installing 
 
-If you are using a supported configuration, you can install via anaconda with
+If you are using a supported configuration, you can install with one of 
 
 ```
-conda install tsnecuda -c cannylab
+conda install tsnecuda -c cannylab # [DEFAULT] For CUDA9.0
+conda install tsnecuda cuda80 -c cannylab # For CUDA8.0
+conda install tsnecuda cuda91 -c cannylab -c numba # For CUDA9.1
+# cuda80/cuda91 shown above is a feature, it doesn't install CUDA for you.
 ```
+
+For `cuda91`, the `numba` channel is required to obtain `cudatoolkit==9.1`, so the command will fail if you don't add the channel.
 
 ## Building from Source
 
