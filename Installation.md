@@ -2,6 +2,8 @@
 
 You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. We recommend using the conda installation, however some systems may not support the built binaries, or require additional optimizations - both of which can be solved by building directly from the sources.
 
+Note: There appear to be some compilation instability issues when using parallel compilation. Running Make twice seems to fix it, as does running make without parallel compile. We believe that this is an NVIDIA issue with our externed device variables, so we're looking into how we can fix that.
+
 ## Conda (Recommended) 
 
 ### Requirements
