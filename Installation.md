@@ -1,8 +1,8 @@
 # Installation
 
-You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. We recommend using the conda installation, however some systems may not support the built binaries, or require additional optimizations - both of which can be solved by building directly from the sources.
+You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. The most recent release has not yet been pushed to conda, so we recommend compiling from source if you can. However you can still install the old version via conda. We are working towards releasing the new version on conda.
 
-**Note: There appear to be some compilation instability issues when using parallel compilation. Running Make twice seems to fix it, as does running make without parallel compile. We believe that this is an NVIDIA issue with our externed device variables, so we're looking into how we can fix that.**
+**Note: There appear to be some compilation instability issues when using parallel compilation. Running Make twice seems to fix it, as does running make without parallel compile. We believe this was fixed in our most recent release.**
 
 ## Conda (Recommended) 
 
@@ -32,7 +32,7 @@ For `cuda91`, the `numba` channel is required to obtain `cudatoolkit==9.1`, so t
 
 A number of requirements are necessary for building our code from source.
  
-- CUDA: You will need a working version of the CUDA toolkit which can be obtained from [here](https://developer.nvidia.com/cuda-toolkit). Our code has been tested compiling with CUDA versions 8.0, 9.0 and 9.1. Other versions may not be supported.
+- CUDA: You will need a working version of the CUDA toolkit which can be obtained from [here](https://developer.nvidia.com/cuda-toolkit). Our code has been tested compiling with CUDA versions 8.0, 9.0 and 9.1, and 10.0. Other versions may not be supported.
 - CMAKE: Version >= 3.5.1 which can be obtained by running `sudo apt install cmake` on ubuntu/debian systems.
 - MKL/OpenBLAS: If you're using MKL, install it using the intel provided installation scripts. If you're using OpenBLAS install it using `sudo apt install libopenblas-dev` on ubuntu/debian systems. 
 - GCC/llvm-clang: This is likely already installed on your system. If not, on ubuntu you can run `sudo apt install build-essential` to get a version.
@@ -60,19 +60,19 @@ cd build/
 ```
 
 From the build directory, we can configure our project. There are a number of options that may be necessary:
-- -DBUILD_PYTHON: (DEFAULT OFF) Build the python package. This is necessary for the python bindings. To turn this on, use -DBUILD_PYTHON=TRUE
+- -DBUILD_PYTHON: (DEFAULT ON) Build the python package. This is necessary for the python bindings.
 - -DBUILD_TEST: (DEFAULT OFF) Build the test suite. To turn this on, use -DBUILD_TEST=TRUE
-- -WITH_MKL: (DEFAULT ON) Build with MKL support. If your MKL is installed in the default location "/opt/intel/mkl" then this is the only argument you need to change. If MKL is installed somewhere else, you must also pass the root MKL directory with -DMKL_DIR=<root directory> . If you turn this off, you must have OpenBLAS installed 
-- -DWITH_ZMQ: (DEFAULT OFF) There is a bug when using GCC version >= 6.0 with nvcc which means that ZMQ cannot be properly compiled. Thus, to avoid this bug which is present in Ubuntu versions 17.10 and 18.04 by default, you must use -DWITH_ZMQ=FALSE.
+- -WITH_MKL: (DEFAULT OFF) Build with MKL support. If your MKL is installed in the default location "/opt/intel/mkl" then this is the only argument you need to change. If MKL is installed somewhere else, you must also pass the root MKL directory with -DMKL_DIR=<root directory> . If this is off, you must have OpenBLAS installed.
+- -DWITH_ZMQ: (DEFAULT OFF) There is a bug when using GCC version >= 6.0 with nvcc which means that ZMQ cannot be properly compiled. Thus, to avoid this bug which is present in Ubuntu versions 17.10 and 18.04 by default, you must use -DWITH_ZMQ=FALSE. CUDA 10.0 recently fixed this, so you may be able to use this feature with CUDA 10.0.
 - -DCMAKE_CXX_COMPILER,-DCMAKE_C_COMPILER (DEFAULT system default) It is possible on newer systems that you will get a compatability error "NVCC does not support GCC versions greater than 6.4.0". To fix this error, you can install an older compiler, and use these cmake options to build the library. 
 
 To configure, use the following CMAKE command:
 ```
 cmake .. CMAKE_ARGS
 ```
-where the CMAKE_ARGS are taken from the above. Thus, if you wanted to build the python bindings without ZMQ, then you would use the following command:
+where the CMAKE_ARGS are taken from the above. Thus, if you wanted to not build the python bindings and build ZMQ, then you would use the following command:
 ```
-cmake .. -DBUILD_PYTHON=TRUE -DWITH_ZMQ=FALSE
+cmake .. -DBUILD_PYTHON=FALSE -DWITH_ZMQ=TRUE
 ```
 
 Finally, to build the library use:
@@ -87,7 +87,7 @@ Using multiple threads may throw errors in the compilation due to nonexistent fi
 
 ### Installing the python bindings
 
-Once you have compiled the python bindings using -DBUILD_PYTHON you can install the Python bindings by changing into the build/python directory, and runing:
+Once you have compiled the python bindings you can install the Python bindings by changing into the `build/python` directory, and running:
 ```
 python setup.py install
 ```
@@ -96,11 +96,8 @@ python setup.py install
 Unfortunately, the current set of tests do not compile. The best way to determine that everything is working is to run
 
 ```python
-from tsnecuda import TSNE
-import numpy as np
-X = np.random.random((5000, 50))
-TSNE(verbose=1).fit_transform(X)
+import tsnecuda
+tsnecuda.test()
 ```
-
-If you see gradient steps up to 990 printed out, then everything should be working. If it hangs after the first step, then there's a problem.
+This does a t-SNE on 5000 points, so it should complete relatively quickly (1-2 seconds). If there are no error messages and it doesn't hang, you should be good to go.
 
