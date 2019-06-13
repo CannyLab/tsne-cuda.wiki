@@ -1,6 +1,6 @@
 # Installation
 
-You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. The most recent release has not yet been pushed to conda, so we recommend compiling from source if you can. However you can still install the old version via conda. We are working towards releasing the new version on conda.
+You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. Conda binaries are available for CUDA 10.0 and 10.1 at the moment. Binaries for other versions will be made available shortly.
 
 **Note: There appear to be some compilation instability issues when using parallel compilation. Running Make twice seems to fix it, as does running make without parallel compile. We believe this was fixed in our most recent release.**
 
@@ -9,22 +9,25 @@ You can install tsne-cuda by using the conda modules/binaries on a supported sys
 ### Requirements
 
 If you are installing from conda, you need to be sure that you have the following requirements:
-- CUDA 8.0, 9.0, or 9.1: The binaries are built to support these three versions (Obtainable [here](https://developer.nvidia.com/cuda-zone))
+- CUDA 10.0, 10.1: The binaries are built to support these two versions (Obtainable [here](https://developer.nvidia.com/cuda-zone))
 - Compatible GPU: Our code uses optimized features in the binaries which rely on the GPU having compute architecture 5.0 or greater. To find your GPU compatibility, use the list [here](https://developer.nvidia.com/cuda-gpus).
 - All other requirements should be automatically taken care of by conda.
 
 ### Installing 
 
-If you are using a supported configuration, you can install with one of 
+If you are using a supported configuration, you can install with
 
 ```
-conda install tsnecuda -c cannylab # [DEFAULT] For CUDA9.0
-conda install tsnecuda cuda80 -c cannylab # For CUDA8.0
-conda install tsnecuda cuda91 -c cannylab -c numba # For CUDA9.1
-# cuda80/cuda91 shown above is a feature, it doesn't install CUDA for you.
+conda install tsnecuda cuda<major><minor> -c cannylab
 ```
 
-For `cuda91`, the `numba` channel is required to obtain `cudatoolkit==9.1`, so the command will fail if you don't add the channel.
+So for example, to install for CUDA 10.1 (major version = 10, minor version = 1)
+
+```
+conda install tsnecuda cuda101 -c cannylab
+```
+
+**Note: the `cuda101` specified above is an anaconda feature that tells conda which `tsnecuda` version to download. It will not install CUDA for you. In particular, if you get the error `libcublas.so.<VERSION> not found` then the appropriate CUDA version is not on your `LD_LIBRARY_PATH`.**
 
 ## Building from Source
 
@@ -32,12 +35,14 @@ For `cuda91`, the `numba` channel is required to obtain `cudatoolkit==9.1`, so t
 
 A number of requirements are necessary for building our code from source.
  
-- CUDA: You will need a working version of the CUDA toolkit which can be obtained from [here](https://developer.nvidia.com/cuda-toolkit). Our code has been tested compiling with CUDA versions 8.0, 9.0 and 9.1, and 10.0. Other versions may not be supported.
+- CUDA: You will need a working version of the CUDA toolkit which can be obtained from [here](https://developer.nvidia.com/cuda-toolkit). Our code has been tested compiling with CUDA versions 8.0, 9.0, 9.1, 9.2, 10.0, and 10.1. Other versions may not be supported.
 - CMAKE: Version >= 3.5.1 which can be obtained by running `sudo apt install cmake` on ubuntu/debian systems.
 - MKL/OpenBLAS: If you're using MKL, install it using the intel provided installation scripts. If you're using OpenBLAS install it using `sudo apt install libopenblas-dev` on ubuntu/debian systems. 
 - GCC/llvm-clang: This is likely already installed on your system. If not, on ubuntu you can run `sudo apt install build-essential` to get a version.
 - OpenMP: On ubuntu this is likely already installed with your version of GCC. For other distributions, be sure your compiler has OpenMP support.
 - Python (for Python bindings): Python is not required, however to build the python bindings you must install Python. This library was tested with Python 3, however it is possible that Python 2 will work as well (though it is untested). 
+
+Optional:
 - Doxygen: To build the documentation, a working version of doxygen is required (which can be obtained using `sudo apt install doxygen` on debian/ubuntu systems).
 - ZMQ: Necessary for building the interactive visualization. On ubuntu you can obtain ZMQ by using `sudo apt install libzmq-dev`.
 
