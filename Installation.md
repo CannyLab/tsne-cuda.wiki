@@ -1,6 +1,6 @@
 # Installation
 
-You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. Conda binaries are available for CUDA 10.0 and 10.1 at the moment. Binaries for other versions will be made available shortly.
+You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. Conda binaries are available for CUDA 9.0, 9.2, 10.0, and 10.1 at the moment. Binaries for other versions will be made available shortly.
 
 **Note: There appear to be some compilation instability issues when using parallel compilation. Running Make twice seems to fix it, as does running make without parallel compile. We believe this was fixed in our most recent release.**
 
@@ -9,7 +9,7 @@ You can install tsne-cuda by using the conda modules/binaries on a supported sys
 ### Requirements
 
 If you are installing from conda, you need to be sure that you have the following requirements:
-- CUDA 10.0, 10.1: The binaries are built to support these two versions (Obtainable [here](https://developer.nvidia.com/cuda-zone))
+- CUDA 9.0, 9.2, 10.0, 10.1: The binaries are built to support these versions (Obtainable [here](https://developer.nvidia.com/cuda-zone))
 - Compatible GPU: Our code uses optimized features in the binaries which rely on the GPU having compute architecture 5.0 or greater. To find your GPU compatibility, use the list [here](https://developer.nvidia.com/cuda-gpus).
 - All other requirements should be automatically taken care of by conda.
 
