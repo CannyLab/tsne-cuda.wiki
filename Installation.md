@@ -2,7 +2,7 @@
 
 You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. Conda binaries are available for CUDA 9.0, 9.2, 10.0, and 10.1 at the moment. Binaries for other versions will be made available shortly.
 
-**Note: There appear to be some compilation instability issues when using parallel compilation. Running Make twice seems to fix it, as does running make without parallel compile. We believe this was fixed in our most recent release.**
+**Note: There are sometimes compilation instability issues when using parallel compilation with older versions. Running Make twice seems to fix it, as does running make without parallel compile. We believe this was fixed in our most recent release.**
 
 ## Conda (Recommended) 
 
@@ -14,6 +14,8 @@ If you are installing from conda, you need to be sure that you have the followin
 - All other requirements should be automatically taken care of by conda.
 
 ### Installing 
+
+**We only support LINUX environments at this time, and have no plans to officially support Windows or OSX. If you're interested in adding support for these systems - feel free to make an issue/start a PR**
 
 If you are using a supported configuration, you can install with
 
