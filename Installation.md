@@ -12,6 +12,7 @@ If you are installing from conda, you need to be sure that you have the followin
 - CUDA 9.0, 9.2, 10.0, 10.1: The binaries are built to support these versions (Obtainable [here](https://developer.nvidia.com/cuda-zone))
 - Compatible GPU: Our code uses optimized features in the binaries which rely on the GPU having compute architecture 5.0 or greater. To find your GPU compatibility, use the list [here](https://developer.nvidia.com/cuda-gpus).
 - All other requirements should be automatically taken care of by conda.
+- **NB: You do not have to install FAISS separately. TSNE relies on a fork of FAISS, and comes packaged with its own version. If you get an error that `libfaiss.so` cannot be found, this is a separate issue and cannot be resolved by installing FAISS.**
 
 ### Installing 
 
