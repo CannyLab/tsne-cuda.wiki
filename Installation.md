@@ -1,55 +1,50 @@
 # Installation
 
-You can install tsne-cuda by using the conda modules/binaries on a supported system configuration, or by installing from source. Conda binaries are available for CUDA 9.0, 9.2, 10.0, and 10.1 at the moment. Binaries for other versions will be made available shortly.
+## Conda installation
 
-**Note: There are sometimes compilation instability issues when using parallel compilation with older versions. Running Make twice seems to fix it, as does running make without parallel compile. We believe this was fixed in our most recent release.**
+Conda binaries are available for Python 3.6, 3.7 and 3.8 on CUDA 10.1 and 10.2. To install tsne-cuda with conda, run `conda install -c CannyLab -c pytorch tsnecuda`.
 
-## Conda (Recommended) 
+## Pip installation
 
-### Requirements
+Pip binaries are available for Python >=3.6 and CUDA 10.1, 10.2, 11.0, 11.1, 11.2 and 11.3
 
-If you are installing from conda, you need to be sure that you have the following requirements:
-- CUDA 9.0, 9.2, 10.0, 10.1: The binaries are built to support these versions (Obtainable [here](https://developer.nvidia.com/cuda-zone))
-- Compatible GPU: Our code uses optimized features in the binaries which rely on the GPU having compute architecture 5.0 or greater. To find your GPU compatibility, use the list [here](https://developer.nvidia.com/cuda-gpus).
-- All other requirements should be automatically taken care of by conda.
-- **NB: You do not have to install FAISS separately. TSNE relies on a fork of FAISS, and comes packaged with its own version. If you get an error that `libfaiss.so` cannot be found, this is a separate issue and cannot be resolved by installing FAISS.**
+To install tsne-cuda with pip, run `pip3 install tsnecuda`. This installs tsnecuda with a CUDA version of 10.2. For this to work, you MUST have both FAISS
+and intel MKL installed already on your machine - see installation instructions for FAISS: [here](https://github.com/facebookresearch/faiss/blob/v1.6.5/INSTALL.md).
+and installation instructions for MKL on Ubuntu/debian [here](https://github.com/eddelbuettel/mkl4deb)
 
-### Installing 
-
-**We only support LINUX environments at this time, and have no plans to officially support Windows or OSX. If you're interested in adding support for these systems - feel free to make an issue/start a PR**
-
-If you are using a supported configuration, you can install with
-
+If you do not want to use 10.2, you can download using pip from our hosted sources:
 ```
-conda install tsnecuda cuda<major><minor> -c cannylab
-```
-
-So for example, to install for CUDA 10.1 (major version = 10, minor version = 1)
-
-```
-conda install tsnecuda cuda101 -c cannylab
+# CUDA 11.0
+pip3 install tsnecuda==3.0.0+cu110 -f https://tsnecuda.isx.ai/whl/tsnecuda_stable.html
+# CUDA 11.1
+pip3 install tsnecuda==3.0.0+cu111 -f https://tsnecuda.isx.ai/whl/tsnecuda_stable.html
+# CUDA 11.2
+pip3 install tsnecuda==3.0.0+cu112 -f https://tsnecuda.isx.ai/whl/tsnecuda_stable.html
+# CUDA 11.3
+pip3 install tsnecuda==3.0.0+cu113 -f https://tsnecuda.isx.ai/whl/tsnecuda_stable.html
+# CUDA 10.1
+pip3 install tsnecuda==3.0.0+cu101 -f https://tsnecuda.isx.ai/whl/tsnecuda_stable.html
 ```
 
-**Note: the `cuda101` specified above is an anaconda feature that tells conda which `tsnecuda` version to download. It will not install CUDA for you. In particular, if you get the error `libcublas.so.<VERSION> not found` then the appropriate CUDA version is not on your `LD_LIBRARY_PATH`.**
 
-## Building from Source
-
-### Requirements
+## From source
 
 A number of requirements are necessary for building our code from source.
- 
-- CUDA: You will need a working version of the CUDA toolkit which can be obtained from [here](https://developer.nvidia.com/cuda-toolkit). Our code has been tested compiling with CUDA versions 8.0, 9.0, 9.1, 9.2, 10.0, and 10.1. Other versions may not be supported.
-- CMAKE: Version >= 3.5.1 which can be obtained by running `sudo apt install cmake` on ubuntu/debian systems.
-- MKL/OpenBLAS: If you're using MKL, install it using the intel provided installation scripts. If you're using OpenBLAS install it using `sudo apt install libopenblas-dev` on ubuntu/debian systems. 
-- GCC/llvm-clang: This is likely already installed on your system. If not, on ubuntu you can run `sudo apt install build-essential` to get a version.
+
+- CUDA: You will need a working version of the CUDA toolkit which can be obtained from here. Our code has been tested compiling with CUDA versions 9.0, 9.1, 9.2, 10.0, 10.1, 10.2, 11.0 and 11.2. Other versions - may not be supported.
+- CMAKE: Version >= 3.20.0 which can be obtained by running sudo apt install cmake on ubuntu/debian systems.
+- MKL/OpenBLAS: If you're using MKL, install it using the intel provided installation scripts. If you're using OpenBLAS install it using sudo apt install libopenblas-dev on ubuntu/debian systems.
+- GCC/llvm-clang: This is likely already installed on your system. If not, on ubuntu you can run sudo apt install build-essential to get a version.
 - OpenMP: On ubuntu this is likely already installed with your version of GCC. For other distributions, be sure your compiler has OpenMP support.
-- Python (for Python bindings): Python is not required, however to build the python bindings you must install Python. This library was tested with Python 3, however it is possible that Python 2 will work as well (though it is untested). 
+- Python (for Python bindings) >= 3.6: Python is not required, however to build the python bindings you must install Python.
+- Gflags >= 2.2: On ubuntu, you can install with `sudo apt install lilbgflags-dev`
+- Gtest >= 1.10: On ubuntu, you can install with `sudo apt install libgtest-dev`
+- FAISS >= 1.6.5: This can be installed by following the instructions (https://github.com/facebookresearch/faiss/blob/v1.6.5/INSTALL.md)[here]
 
 Optional:
-- Doxygen: To build the documentation, a working version of doxygen is required (which can be obtained using `sudo apt install doxygen` on debian/ubuntu systems).
-- ZMQ: Necessary for building the interactive visualization. On ubuntu you can obtain ZMQ by using `sudo apt install libzmq-dev`.
+  - Doxygen: To build the documentation, a working version of doxygen is required (which can be obtained using sudo apt install doxygen on debian/ubuntu systems).
+  - ZMQ: Necessary for building the interactive visualization. On ubuntu you can obtain ZMQ by using sudo apt install libzmq-dev.
 
-### Compiling from source
 
 First, clone the repository, and change into the cloned directory using:
 ```
@@ -70,7 +65,7 @@ cd build/
 From the build directory, we can configure our project. There are a number of options that may be necessary:
 - -DBUILD_PYTHON: (DEFAULT ON) Build the python package. This is necessary for the python bindings.
 - -WITH_MKL: (DEFAULT OFF) Build with MKL support. If your MKL is installed in the default location "/opt/intel/mkl" then this is the only argument you need to change. If MKL is installed somewhere else, you must also pass the root MKL directory with -DMKL_DIR=<root directory> . If this is off, you must have OpenBLAS installed.
-- -DCMAKE_CXX_COMPILER,-DCMAKE_C_COMPILER (DEFAULT system default) It is possible on newer systems that you will get a compatability error "NVCC does not support GCC versions greater than 6.4.0". To fix this error, you can install an older compiler, and use these cmake options to build the library. 
+- -DCMAKE_CXX_COMPILER,-DCMAKE_C_COMPILER (DEFAULT system default) It is possible on newer systems that you will get a compatability error "NVCC does not support GCC versions greater than 6.4.0". To fix this error, you can install an older compiler, and use these cmake options to build the library.
 
 Broken features (will cause cmake/compilation issues):
 - -DBUILD_TEST: (DEFAULT OFF) Build the test suite. To turn this on, use -DBUILD_TEST=TRUE
@@ -86,11 +81,11 @@ Finally, to build the library use:
 ```
 make
 ```
-For speedy compilation (using multiple threads), you can use 
+For speedy compilation (using multiple threads), you can use
 ```
 make -j<num cores>
 ```
-Using multiple threads may throw errors in the compilation due to nonexistent files. To fix this, just run a single threaded `make` after compilation completes. 
+Using multiple threads may throw errors in the compilation due to nonexistent files. To fix this, just run a single threaded `make` after compilation completes.
 
 ### Installing the python bindings
 
@@ -107,4 +102,3 @@ import tsnecuda
 tsnecuda.test()
 ```
 This does a t-SNE on 5000 points, so it should complete relatively quickly (1-2 seconds). If there are no error messages and it doesn't hang, you should be good to go.
-
