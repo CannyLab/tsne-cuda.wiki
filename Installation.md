@@ -2,7 +2,7 @@
 
 ## Conda installation
 
-Conda binaries are available for Python 3.6, 3.7 and 3.8 on CUDA 10.1 and 10.2. To install tsne-cuda with conda, run `conda install -c CannyLab -c pytorch tsnecuda`.
+Conda binaries are available through conda-forge. To install tsne-cuda with conda, run `conda install tsnecuda -c conda-forge`.
 
 ## Pip installation
 
@@ -24,6 +24,8 @@ pip3 install tsnecuda==3.0.1+cu112 -f https://tsnecuda.isx.ai/tsnecuda_stable.ht
 pip3 install tsnecuda==3.0.1+cu113 -f https://tsnecuda.isx.ai/tsnecuda_stable.html
 # CUDA 10.1
 pip3 install tsnecuda==3.0.1+cu101 -f https://tsnecuda.isx.ai/tsnecuda_stable.html
+# CUDA 10.0
+pip3 install tsnecuda==3.0.1+cu100 -f https://tsnecuda.isx.ai/tsnecuda_stable.html
 ```
 
 
